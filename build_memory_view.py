@@ -12,6 +12,10 @@ Usage:
     python build_memory_view.py --snapshots path/to/dir
 """
 
+# Annotations such as `Path | None` need Python 3.10 when evaluated at definition time. build_ui.py
+# imports this module and supports Python 3.9, so keep annotations lazy.
+from __future__ import annotations
+
 import argparse
 import json
 import re
