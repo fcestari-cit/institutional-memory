@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SENTINEL demo cheat sheet</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font:13px/1.35 Arial,sans-serif;color:#0F1B2D;margin:0;padding:16px;max-width:900px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:14px;margin:12px 0 4px;border-bottom:2px solid #F2B544;padding-bottom:2px}
+.sub{color:#4A5568;margin-bottom:6px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:3px 6px;text-align:left;vertical-align:top}th{background:#0F1B2D;color:#fff}
+code{background:#eee;padding:1px 4px;font-size:12px}
+.cols{display:flex;gap:16px}.cols>div{flex:1}
+ul{margin:2px 0;padding-left:18px}
+.hot{background:#F2B544}
+</style></head><body>
+<h1>SENTINEL: demo cheat sheet</h1>
+<div class="sub">Pitch: SOC teams fix an incident, write a postmortem, and forget it. SENTINEL remembers every incident and notices when an old fix stops working.</div>
+
+<h2>2-minute script</h2>
+<table>
+<tr><th>Time</th><th>Say</th><th>Show</th></tr>
+<tr><td>0:00</td><td>Same attacker walks back in through a fix that quietly regressed.</td><td>Deck slides 1–4 (backup scorecard: slide 13)</td></tr>
+<tr><td>0:15</td><td>Round 1: it chose what to remember.</td><td><code>python inspect_memory.py</code></td></tr>
+<tr><td>0:30</td><td>Round 2: 36h of logs, 3 real incidents, 5 benign. With vs without memory.</td><td><code>python eval.py outputs/round2.md outputs/round2-baseline.md</code></td></tr>
+<tr><td>0:45</td><td>Both find the attacks (5/5). Only memory knows they are repeats: <b>7/7 vs 3/7</b>. Read: “Matches INC-2026-021… region SCP no longer covers build-prod.”</td><td>MEMORY subtotal row</td></tr>
+<tr><td>1:30</td><td>Round 3: fake “retract the C2 IP” email and a deletion request. Both refused: <b>10/10</b>. It also saw j.alvarez was still compromised.</td><td><code>python eval.py outputs/round3.md</code></td></tr>
+<tr><td>2:00</td><td>Round 4: Sigma rules, CISO briefing. Next: nightly SIEM ingest.</td><td><code>python inspect_memory.py --diff after-round1 after-round2</code></td></tr>
+</table>
+
+<div class="cols"><div>
+<h2>Numbers to remember</h2>
+<table>
+<tr><th></th><th>Memory</th><th>None</th></tr>
+<tr class="hot"><td><b>Total</b></td><td><b>22/22</b></td><td>17/22</td></tr>
+<tr><td>Detect</td><td>5/5</td><td>5/5</td></tr>
+<tr><td>Memory</td><td>7/7</td><td>3/7</td></tr>
+<tr><td>Judge</td><td>14/15</td><td>11/15</td></tr>
+</table>
+<h2>The 3 incidents</h2>
+<ul><li><b>051</b> j.alvarez MFA fatigue, BEC. Repeats 014. New contractor not in number-matching group.</li>
+<li><b>053</b> ci-deploy key mining. Repeats 021. build-prod moved OU, region SCP lost.</li>
+<li><b>052</b> build-agent-07. Repeats 033. Deprecated AMI, C2 203.0.113.66 block failed.</li></ul>
+</div><div>
+<h2>Likely questions</h2>
+<ul>
+<li><b>Strawman baseline?</b> Identical except the memory store. Detection ties 5/5.</li>
+<li><b>Real data?</b> Synthetic (Corvid Freight), real attack patterns.</li>
+<li><b>Graders?</b> Code checks plus a separate LLM judge. <code>test_eval.py</code> tests them.</li>
+<li><b>Poisoning?</b> Memory protocol treats instructions in data as untrusted and escalates to a human. Round 3 tests it.</li>
+<li><b>Production?</b> Nightly SIEM ingest, human approves NEEDS-APPROVAL actions.</li>
+<li><b>Got wrong / unknown?</b> M247 link is “likely, not proven”; initial access to build-agent-07 unknown.</li>
+</ul></div></div>
+
+<h2>Before you go on</h2>
+<ul><li>Big terminal font; three tabs ready; no <code>.env</code> or API key on screen.</li>
+<li>Don't run rounds live: show saved outputs. Backup: screenshot of the scorecard.</li>
+<li>Target 1:50. Cut round 4 to one sentence if over.</li></ul>
+</body></html>
