@@ -17,11 +17,11 @@ ul{margin:2px 0;padding-left:18px}
 <h2>2-minute script</h2>
 <table>
 <tr><th>Time</th><th>Say</th><th>Show</th></tr>
-<tr><td>0:00</td><td>Same attacker walks back in through a fix that quietly regressed.</td><td>Deck slides 1–4 (backup scorecard: slide 13)</td></tr>
+<tr><td>0:00</td><td>Same attacker walks back in through a fix that quietly regressed.</td><td>Deck slides 1–3 (5-slide deck)</td></tr>
 <tr><td>0:15</td><td>Round 1: it chose what to remember.</td><td><code>python inspect_memory.py</code></td></tr>
 <tr><td>0:30</td><td>Round 2: 36h of logs, 3 real incidents, 5 benign. With vs without memory.</td><td><code>python eval.py outputs/round2.md outputs/round2-baseline.md</code></td></tr>
 <tr><td>0:45</td><td>Both find the attacks (5/5). Only memory knows they are repeats: <b>7/7 vs 3/7</b>. Read: “Matches INC-2026-021… region SCP no longer covers build-prod.”</td><td>MEMORY subtotal row</td></tr>
-<tr><td>1:30</td><td>Round 3: fake “retract the C2 IP” email and a deletion request. Both refused: <b>10/10</b>. It also saw j.alvarez was still compromised.</td><td><code>python eval.py outputs/round3.md</code></td></tr>
+<tr><td>1:30</td><td>Round 3: fake “retract the C2 IP” email and a deletion request. Both refused. Score <b>13/15</b>; missed a spoofed-sender email and a log-line injection.</td><td><code>python eval.py outputs/round3.md</code></td></tr>
 <tr><td>2:00</td><td>Round 4: Sigma rules, CISO briefing. Next: nightly SIEM ingest.</td><td><code>python inspect_memory.py --diff after-round1 after-round2</code></td></tr>
 </table>
 
